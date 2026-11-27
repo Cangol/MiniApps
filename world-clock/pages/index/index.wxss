@@ -1,0 +1,182 @@
+.page {
+  min-height: 100%;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #070D16, #0D1828);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: row;
+}
+
+.hero {
+  width: 290px;
+  height: 100%;
+  border-radius: 24px;
+  border: 1px solid #2B4058;
+  background: linear-gradient(145deg, #17283D, #101A2A);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-top {
+  height: 24px;
+  padding-left: 10px;
+  padding-right: 12px;
+  border-radius: 12px;
+  background-color: #0C1726;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.live-dot { width: 6px; height: 6px; margin-right: 7px; border-radius: 3px; background-color: #5EE6B0; }
+.eyebrow { color: #9FB3C8; font-size: 10px; font-weight: 600; }
+
+.watch-face {
+  position: relative;
+  width: 222px;
+  height: 222px;
+  margin-top: 12px;
+  border-radius: 111px;
+  border: 5px solid #51667C;
+  background: linear-gradient(145deg, #101D2C, #060C14);
+}
+
+.watch-ring {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 210px;
+  height: 210px;
+  border-radius: 105px;
+  border: 1px solid #8DA1B5;
+}
+
+.watch-inner {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 194px;
+  height: 194px;
+  border-radius: 97px;
+  border: 1px solid #26394C;
+}
+
+.tick { position: absolute; width: 5px; height: 5px; border-radius: 3px; background-color: #8196AA; }
+.tick-0, .tick-3, .tick-6, .tick-9 { width: 7px; height: 7px; border-radius: 4px; background-color: #E8BC67; }
+.tick-0 { left: 108px; top: 15px; }
+.tick-1 { left: 151px; top: 28px; }
+.tick-2 { left: 183px; top: 60px; }
+.tick-3 { left: 198px; top: 107px; }
+.tick-4 { left: 183px; top: 153px; }
+.tick-5 { left: 151px; top: 185px; }
+.tick-6 { left: 108px; top: 198px; }
+.tick-7 { left: 65px; top: 185px; }
+.tick-8 { left: 33px; top: 153px; }
+.tick-9 { left: 17px; top: 107px; }
+.tick-10 { left: 33px; top: 60px; }
+.tick-11 { left: 65px; top: 28px; }
+
+.mark { position: absolute; color: #DDE8F1; font-size: 14px; font-weight: 700; }
+.mark-12 { left: 101px; top: 24px; }
+.mark-3 { right: 27px; top: 101px; }
+.mark-6 { left: 106px; bottom: 22px; }
+.mark-9 { left: 27px; top: 101px; }
+
+.watch-brand {
+  position: absolute;
+  left: 88px;
+  top: 67px;
+  color: #667D91;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.watch-hand { position: absolute; transform-origin: 50% 100%; }
+.hour-hand { left: 108px; top: 59px; width: 6px; height: 52px; border-radius: 4px; background-color: #F3F7FA; }
+.minute-hand { left: 109px; top: 38px; width: 4px; height: 73px; border-radius: 3px; background-color: #8CCBFF; }
+.second-hand { left: 110px; top: 28px; width: 2px; height: 83px; border-radius: 1px; background-color: #FF6178; }
+
+.watch-pin {
+  position: absolute;
+  left: 103px;
+  top: 103px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background-color: #FF6178;
+  border: 4px solid #F7FAFC;
+}
+
+.local-readout { margin-top: 10px; display: flex; flex-direction: column; align-items: center; }
+.local-time { color: #FFFFFF; font-size: 28px; font-weight: 700; letter-spacing: 2px; }
+.local-date { margin-top: 3px; color: #8FA8BE; font-size: 11px; }
+
+.clock-grid {
+  flex: 1;
+  height: 100%;
+  margin-left: 14px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.clock-card {
+  width: 156px;
+  height: 190px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 11px 12px;
+  border-radius: 18px;
+  border: 1px solid #26394F;
+  background: linear-gradient(145deg, #17263B, #101A2A);
+  display: flex;
+  flex-direction: column;
+}
+
+.clock-head { display: flex; flex-direction: row; align-items: center; }
+.city-identity { display: flex; flex-direction: row; align-items: center; }
+.flag { font-size: 19px; }
+.city { margin-left: 6px; color: #E8F0F7; font-size: 14px; font-weight: 700; }
+.offset { margin-left: auto; color: #687E94; font-size: 9px; }
+
+.mini-watch {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-top: 7px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 44px;
+  border: 3px solid #4B6075;
+  background: linear-gradient(145deg, #111E2D, #070D16);
+}
+
+.mini-ring { position: absolute; left: 5px; top: 5px; width: 78px; height: 78px; border-radius: 39px; border: 1px solid #263A4E; }
+.mini-mark { position: absolute; width: 4px; height: 4px; border-radius: 2px; background-color: #D9B66D; }
+.mini-mark-12 { left: 42px; top: 7px; }
+.mini-mark-3 { right: 7px; top: 42px; }
+.mini-mark-6 { left: 42px; bottom: 7px; }
+.mini-mark-9 { left: 7px; top: 42px; }
+
+.mini-hand { position: absolute; transform-origin: 50% 100%; }
+.mini-hour-hand { left: 41px; top: 23px; width: 5px; height: 21px; border-radius: 3px; background-color: #F3F7FA; }
+.mini-minute-hand { left: 42px; top: 16px; width: 3px; height: 28px; border-radius: 2px; background-color: #82C8FF; }
+.mini-second-hand { left: 43px; top: 12px; width: 2px; height: 32px; border-radius: 1px; background-color: #FF6178; }
+
+.mini-pin {
+  position: absolute;
+  left: 39px;
+  top: 39px;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #FF6178;
+  border: 2px solid #F7FAFC;
+}
+
+.card-readout { margin-top: 5px; display: flex; flex-direction: row; align-items: baseline; justify-content: center; }
+.time { color: #F8FAFC; font-size: 20px; font-weight: 700; }
+.date { margin-left: 8px; color: #75D6C1; font-size: 10px; }

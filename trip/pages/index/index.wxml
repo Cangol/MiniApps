@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="planner">
+    <text class="title">规划下一段行程</text>
+    <text class="subtitle">输入城市或地点名称，获取实际道路里程与预计时间</text>
+    <view class="route-fields">
+      <view class="input-row"><view class="marker start-marker"><text>●</text></view><view class="input-main"><text class="input-label">出发地</text><input class="location-input" value="{{start}}" placeholder="输入城市或地点" bindinput="onStartInput" /></view></view>
+      <view class="route-connector"></view>
+      <view class="input-row"><view class="marker end-marker"><text>■</text></view><view class="input-main"><text class="input-label">目的地</text><input class="location-input" value="{{end}}" placeholder="输入城市或地点" bindinput="onEndInput" bindconfirm="plan" /></view></view>
+    </view>
+    <view class="actions"><button class="swap" disabled="{{loading}}" bindtap="swap">交换</button><button class="plan {{loading ? 'is-loading' : ''}}" disabled="{{loading}}" bindtap="plan">{{loading ? '规划中…' : '计算路线'}}</button></view>
+    <text class="safety">路线为规划估算，不含实时路况；驾驶中请勿操作</text>
+  </view>
+  <view class="result-area">
+    <view class="result-titlebar"><text class="result-title">路线估算</text><text class="result-badge">非实时导航</text></view>
+    <view class="loading" wx:if="{{loading}}"><text>正在查询地点和道路路线…</text></view>
+    <view class="error" wx:if="{{error}}"><text>{{error}}</text></view>
+    <view class="empty-route" wx:if="{{!hasRoute &amp;&amp; !loading &amp;&amp; !error}}">
+      <text class="empty-icon">↗</text>
+      <text class="empty-title">准备规划行程</text>
+      <text class="empty-copy">填写出发地和目的地，获取道路里程与预计时间</text>
+    </view>
+    <view class="route-card" wx:if="{{hasRoute}}">
+      <view class="route-head"><text class="route-from">{{route.start}}</text><text class="arrow">→</text><text class="route-to">{{route.end}}</text></view>
+      <view class="metrics"><view class="metric"><text class="metric-value">{{route.distance}}</text><text class="metric-unit">公里</text></view><view class="metric"><text class="metric-value">{{route.duration}}</text><text class="metric-unit">预计用时</text></view></view>
+      <text class="source">路线：OSRM / OpenStreetMap · {{route.plannedAt}}</text>
+    </view>
+    <text class="history-title">最近规划</text>
+    <view class="history-row {{item.activeClass}}" wx:for="{{history}}" wx:key="index" data-index="{{index}}" bindtap="useHistory"><text>{{item.start}} → {{item.end}}</text><text class="history-summary">{{item.summary}}</text></view>
+  </view>
+</view>

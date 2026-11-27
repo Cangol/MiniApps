@@ -1,0 +1,15 @@
+{
+  "appId": "almanac",
+  "name": "万年历",
+  "version": "1.0.0",
+  "description": "公历、农历、节气与传统节日万年历",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "window": {
+    "navigationBarTitleText": "万年历",
+    "navigationBarBackgroundColor": "#111827",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F4F6"
+  }
+}

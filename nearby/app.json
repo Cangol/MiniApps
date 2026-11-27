@@ -1,0 +1,16 @@
+{
+  "appId": "nearby",
+  "name": "周边推荐",
+  "version": "1.0.0",
+  "description": "基于 OpenStreetMap 与 Photon 的城市周边设施查询",
+  "pages": ["pages/index/index", "pages/detail/detail"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "networkTimeout": { "request": 25000 },
+  "window": {
+    "navigationBarTitleText": "推荐与周边",
+    "navigationBarBackgroundColor": "#0B1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1220"
+  }
+}

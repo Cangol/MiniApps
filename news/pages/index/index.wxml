@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="headline">
+    <view class="headline-top"><text class="kicker">央视网 · 实时更新</text><button class="refresh {{loading ? 'is-loading' : ''}}" disabled="{{loading}}" bindtap="refresh">↻</button></view>
+    <text class="headline-title">{{categoryTitle}}</text>
+    <text class="headline-copy">{{categoryCopy}} 点击新闻可在 Kalos 内查看详情并语音播报。</text>
+    <view class="category-list">
+      <button class="category {{item.activeClass}}" wx:for="{{categories}}" wx:key="key" data-key="{{item.key}}" bindtap="selectCategory">{{item.name}}</button>
+    </view>
+    <text class="updated">更新于 {{updatedAt}}</text>
+  </view>
+  <scroll-view class="feed" scroll-y="true">
+    <view class="status" wx:if="{{loading}}"><text>正在获取实时新闻…</text></view>
+    <view class="error" wx:if="{{error}}"><text>{{error}}</text></view>
+    <view class="story" wx:for="{{stories}}" wx:key="id" data-index="{{index}}" bindtap="openStory">
+      <view class="story-media"><image class="story-placeholder" src="" mode="aspectFit" /><image class="story-image" wx:if="{{item.hasImage}}" src="{{item.imageUrl}}" mode="aspectFill" /></view>
+      <view class="story-main">
+        <text class="story-category">{{item.category}}</text>
+        <text class="story-title">{{item.title}}</text>
+        <text class="story-summary">{{item.summary}}</text>
+        <text class="story-meta">{{item.source}} · {{item.published}}</text>
+      </view>
+      <text class="story-arrow">›</text>
+    </view>
+    <text class="source-note">内容来源：央视网</text>
+  </scroll-view>
+</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="sidebar">
+    <text class="brand">Kalos 指南</text>
+    <text class="version">适用于当前系统</text>
+    <view class="tab {{item.activeClass}}" wx:for="{{tabs}}" wx:key="index" data-index="{{item.index}}" bindtap="selectSection">
+      <text class="tab-title">{{item.title}}</text>
+      <text class="tab-subtitle">{{item.subtitle}}</text>
+    </view>
+  </view>
+  <scroll-view class="content" scroll-y="true">
+    <text class="section-title">{{section.title}}</text>
+    <text class="section-subtitle">{{section.subtitle}}</text>
+    <view class="article" wx:for="{{section.items}}" wx:key="heading">
+      <text class="article-number">0{{index + 1}}</text>
+      <view class="article-main">
+        <text class="article-title">{{item.heading}}</text>
+        <text class="article-body">{{item.body}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

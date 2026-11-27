@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="toolbar">
+    <button class="back-button" bindtap="goBack">‹ 返回</button>
+    <view class="toolbar-title"><text class="toolbar-kicker">NEWS DETAIL</text><text class="toolbar-source">{{story.source}}</text></view>
+    <button class="speak-button {{speaking ? 'speaking' : ''}}" wx:if="{{hasStory}}" bindtap="toggleSpeech">{{speaking ? '停止播报' : '语音播报'}}</button>
+  </view>
+  <view class="empty" wx:if="{{!hasStory}}"><text class="empty-title">新闻内容已失效</text><text class="empty-copy">返回新闻列表后重新选择一篇内容</text></view>
+  <scroll-view class="article" wx:if="{{hasStory}}" scroll-y="true">
+    <view class="hero-frame"><image class="hero hero-placeholder" src="" mode="aspectFit" /><image class="hero hero-image" wx:if="{{story.hasImage}}" src="{{story.imageUrl}}" mode="aspectFill" /></view>
+    <text class="title">{{story.title}}</text>
+    <view class="meta-row"><text>{{story.source}}</text><text>{{story.author}}</text><text>{{story.published}}</text></view>
+    <view class="divider"></view>
+    <text class="summary-label">内容摘要</text>
+    <text class="summary">{{story.summary}}</text>
+    <view class="listen-card"><text class="listen-icon">♫</text><view><text class="listen-title">驾驶中也能了解新闻</text><text class="listen-copy">点击右上角“语音播报”，Kalos 将朗读标题和内容摘要。</text></view></view>
+    <text class="source-note">内容由 {{story.source}} 提供 · 已在 Kalos 内部展示</text>
+  </scroll-view>
+</view>

@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="toolbar"><button class="back" bindtap="goBack">‹ 返回周边</button><view class="toolbar-copy"><text class="kicker">地点详情</text><text class="city">{{city}}</text></view></view>
+  <view class="empty" wx:if="{{!hasData}}"><text class="empty-title">地点信息已失效</text><text class="empty-copy">请返回周边首页重新选择地点</text></view>
+  <view class="content" wx:if="{{hasData}}">
+    <view class="map-panel"><view class="map-grid" wx:if="{{place.tileUrls.length}}"><image class="map-tile" wx:for="{{place.tileUrls}}" wx:key="index" src="{{item}}" mode="aspectFill" /></view><image class="map" wx:if="{{!place.tileUrls.length}}" src="{{place.imageUrl}}" mode="aspectFill" /><view class="map-pin">●</view><view class="map-caption"><text>OpenStreetMap 地图缩略图</text><text>{{place.distance}}</text></view></view>
+    <view class="detail-panel">
+      <text class="type">{{place.typeLabel}}</text>
+      <text class="name">{{place.name}}</text>
+      <text class="address">{{place.detail}}</text>
+      <view class="distance-card"><text class="distance-value">{{place.distance}}</text><text class="distance-label">距城市检索中心的直线距离</text></view>
+      <view class="actions"><button class="primary" bindtap="copyLocation">复制地点</button><button class="secondary" bindtap="copyMapLink">复制地图链接</button></view>
+      <text class="note">距离为直线估算，实际道路里程请使用行程规划。</text>
+    </view>
+  </view>
+</view>

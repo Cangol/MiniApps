@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="calendar-panel">
+    <view class="calendar-heading">
+      <view class="month-title-area">
+        <text class="month-title">{{monthTitle}}</text>
+        <text class="year-ganzhi">{{yearGanZhi}} · {{zodiac}}年</text>
+      </view>
+      <button class="today-button" bindtap="goToday">今天</button>
+    </view>
+    <view class="month-toolbar">
+      <view class="nav-group year-nav">
+        <text class="nav-label">年</text>
+        <view class="nav-button" bindtap="previousYear"><text>«</text></view>
+        <view class="nav-button" bindtap="nextYear"><text>»</text></view>
+      </view>
+      <view class="nav-group month-nav">
+        <text class="nav-label">月</text>
+        <view class="nav-button" bindtap="previousMonth"><text>‹</text></view>
+        <view class="nav-button" bindtap="nextMonth"><text>›</text></view>
+      </view>
+    </view>
+
+    <view class="week-header">
+      <text class="weekend">日</text>
+      <text>一</text>
+      <text>二</text>
+      <text>三</text>
+      <text>四</text>
+      <text>五</text>
+      <text class="weekend">六</text>
+    </view>
+
+    <view class="calendar-grid">
+      <view class="week-row" wx:for="{{weeks}}" wx:key="index" wx:for-item="week">
+        <view class="day-cell {{day.className}}" wx:for="{{week}}" wx:key="date" wx:for-item="day" data-date="{{day.date}}" bindtap="selectDay">
+          <view wx:if="{{day.valid}}" class="day-content">
+            <text class="solar-day">{{day.solarDay}}</text>
+            <text class="lunar-day {{day.labelClass}}">{{day.lunarLabel}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="detail-panel" scroll-y="true">
+    <text class="detail-date">{{detail.solarText}}</text>
+    <text class="detail-lunar">{{detail.lunarText}}</text>
+    <text class="detail-ganzhi">{{detail.ganZhi}}</text>
+    <view class="info-row">
+      <text class="info-label">生肖星座</text>
+      <text class="info-value">{{detail.zodiacConstellation}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">节日节气</text>
+      <text class="info-value accent">{{detail.festival}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="luck-row good">
+      <text class="luck-title">宜</text>
+      <text class="luck-content">{{detail.yi}}</text>
+    </view>
+    <view class="luck-row bad">
+      <text class="luck-title">忌</text>
+      <text class="luck-content">{{detail.ji}}</text>
+    </view>
+  </scroll-view>
+</view>

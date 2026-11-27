@@ -1,0 +1,15 @@
+{
+  "appId": "reminders",
+  "name": "提醒事项",
+  "version": "1.0.0",
+  "description": "本地保存的待办和提醒清单",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "window": {
+    "navigationBarTitleText": "提醒事项",
+    "navigationBarBackgroundColor": "#0B1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1220"
+  }
+}

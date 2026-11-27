@@ -1,0 +1,55 @@
+.page {
+  min-height: 100%;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #07101F, #101B31);
+}
+
+.toolbar {
+  height: 56px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.back-button, .speak-button {
+  height: 42px;
+  padding-left: 17px;
+  padding-right: 17px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.back-button { background-color: #1B2940; color: #D9E8F5; }
+.speak-button { background-color: #38BDF8; color: #082F49; }
+.speak-button.speaking { background-color: #FB7185; color: #4C0519; }
+.toolbar-title { flex: 1; margin-left: 16px; display: flex; flex-direction: column; }
+.toolbar-kicker { color: #38BDF8; font-size: 9px; font-weight: 700; }
+.toolbar-source { margin-top: 2px; color: #E2E8F0; font-size: 13px; }
+
+.article {
+  height: 476px;
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: 22px;
+  background-color: #131F34;
+}
+
+.hero-frame { position: relative; width: 100%; height: 210px; border-radius: 18px; overflow: hidden; }
+.hero { width: 100%; height: 100%; border-radius: 18px; background-color: #0B1526; }
+.hero-image { position: absolute; left: 0; top: 0; }
+.hero-placeholder { background-color: #202B3A; }
+.title { margin-top: 18px; color: #FFFFFF; font-size: 27px; font-weight: 700; line-height: 34px; }
+.meta-row { margin-top: 12px; display: flex; flex-direction: row; color: #8291A8; font-size: 10px; }
+.meta-row text { margin-right: 18px; }
+.divider { height: 1px; margin-top: 18px; margin-bottom: 18px; background-color: #263750; }
+.summary-label { color: #38BDF8; font-size: 11px; font-weight: 700; }
+.summary { margin-top: 9px; color: #D7E2EE; font-size: 15px; line-height: 25px; }
+.listen-card { margin-top: 22px; padding: 16px; border-radius: 16px; background-color: #173B55; display: flex; flex-direction: row; align-items: center; }
+.listen-icon { width: 42px; color: #7DD3FC; font-size: 26px; }
+.listen-title { color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.listen-copy { margin-top: 4px; color: #A9C9DD; font-size: 10px; }
+.source-note { margin-top: 20px; margin-bottom: 24px; color: #63768C; font-size: 9px; }
+.empty { height: 476px; margin-top: 8px; border-radius: 22px; background-color: #131F34; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.empty-title { color: #F8FAFC; font-size: 20px; font-weight: 700; }
+.empty-copy { margin-top: 7px; color: #718299; font-size: 12px; }

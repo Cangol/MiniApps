@@ -1,0 +1,212 @@
+.page {
+  min-height: 100%;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #07101F, #101B31);
+  display: flex;
+  flex-direction: row;
+}
+
+.composer {
+  width: 285px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #153B58, #17233A);
+  display: flex;
+  flex-direction: column;
+}
+
+.composer-title {
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.composer-hint {
+  margin-top: 7px;
+  color: #8CA4BA;
+  font-size: 11px;
+}
+
+.title-input, .time-input {
+  height: 46px;
+  margin-top: 20px;
+  padding-left: 14px;
+  padding-right: 14px;
+  border-radius: 13px;
+  background-color: #F8FAFC;
+  color: #172033;
+  font-size: 14px;
+}
+
+.time-input {
+  margin-top: 11px;
+}
+
+.add-button {
+  height: 46px;
+  margin-top: 14px;
+  border-radius: 13px;
+  background-color: #38BDF8;
+  color: #082F49;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.counter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.counter-number {
+  color: #FFFFFF;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.counter-label {
+  margin-left: 9px;
+  color: #7DD3FC;
+  font-size: 13px;
+}
+
+.list-panel {
+  flex: 1;
+  height: 100%;
+  margin-left: 14px;
+  padding: 18px;
+  border-radius: 24px;
+  background-color: #131F34;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-header {
+  height: 58px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.list-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-title {
+  color: #F8FAFC;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.list-summary {
+  margin-top: 3px;
+  color: #718299;
+  font-size: 10px;
+}
+
+.filters {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+}
+
+.filter-button {
+  height: 40px;
+  margin-left: 7px;
+  padding-left: 13px;
+  padding-right: 13px;
+  border-radius: 12px;
+  background-color: #22314A;
+  color: #AFC0D3;
+  font-size: 12px;
+}
+
+.filter-button.active {
+  background-color: #38BDF8;
+  color: #082F49;
+  font-weight: 700;
+}
+
+.list {
+  height: 430px;
+  margin-top: 8px;
+}
+
+.empty {
+  height: 220px;
+  border-radius: 18px;
+  background-color: #1B2940;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #718299;
+  font-size: 14px;
+}
+
+.task {
+  min-height: 70px;
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background-color: #1B2940;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.task-marker {
+  width: 5px;
+  height: 38px;
+  margin-right: 12px;
+  border-radius: 3px;
+  background-color: #38BDF8;
+}
+
+.task.done .task-marker {
+  background-color: #475569;
+}
+
+.task-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-title {
+  color: #F8FAFC;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.task-time {
+  margin-top: 5px;
+  color: #8291A8;
+  font-size: 11px;
+}
+
+.done .task-title {
+  color: #718299;
+  text-decoration: line-through;
+}
+
+.done-button, .delete-button {
+  height: 42px;
+  margin-left: 8px;
+  padding-left: 14px;
+  padding-right: 14px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.done-button {
+  background-color: #164E3A;
+  color: #A7F3D0;
+}
+
+.delete-button {
+  background-color: #4C1D2B;
+  color: #FECDD3;
+}

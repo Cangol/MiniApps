@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-top"><view class="live-dot"></view><text class="eyebrow">本机时间 · {{localZone}}</text></view>
+    <view class="watch-face">
+      <view class="watch-ring"></view>
+      <view class="watch-inner"></view>
+      <view class="tick {{item.className}}" wx:for="{{ticks}}" wx:key="index"></view>
+      <text class="mark mark-12">12</text>
+      <text class="mark mark-3">3</text>
+      <text class="mark mark-6">6</text>
+      <text class="mark mark-9">9</text>
+      <text class="watch-brand">KALOS</text>
+      <view class="watch-hand {{item.kind}}" wx:for="{{hands}}" wx:key="kind" style="transform: rotate({{item.deg}}deg);"></view>
+      <view class="watch-pin"></view>
+    </view>
+    <view class="local-readout"><text class="local-time">{{localTime}}</text><text class="local-date">{{localDate}}</text></view>
+  </view>
+  <view class="clock-grid">
+    <view class="clock-card" wx:for="{{clocks}}" wx:key="city">
+      <view class="clock-head">
+        <view class="city-identity"><text class="flag">{{item.flag}}</text><text class="city">{{item.city}}</text></view>
+        <text class="offset">{{item.offset}}</text>
+      </view>
+      <view class="mini-watch">
+        <view class="mini-ring"></view>
+        <view class="mini-mark mini-mark-12"></view>
+        <view class="mini-mark mini-mark-3"></view>
+        <view class="mini-mark mini-mark-6"></view>
+        <view class="mini-mark mini-mark-9"></view>
+        <view class="mini-hand mini-hour-hand" style="transform: rotate({{item.hourDeg}}deg);"></view>
+        <view class="mini-hand mini-minute-hand" style="transform: rotate({{item.minuteDeg}}deg);"></view>
+        <view class="mini-hand mini-second-hand" style="transform: rotate({{item.secondDeg}}deg);"></view>
+        <view class="mini-pin"></view>
+      </view>
+      <view class="card-readout"><text class="time">{{item.time}}</text><text class="date">{{item.date}}</text></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,278 @@
+.page {
+  min-height: 100%;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #07101F, #101B31);
+  display: flex;
+  flex-direction: row;
+}
+
+.calendar-panel {
+  flex: 1.65;
+  height: 100%;
+  padding: 18px;
+  border-radius: 24px;
+  background-color: #131F34;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-panel {
+  flex: 1;
+  height: 100%;
+  margin-left: 14px;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #153B58, #17233A);
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-heading {
+  height: 52px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.month-toolbar {
+  height: 46px;
+  margin-top: 7px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.month-title-area {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+}
+
+.month-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.year-ganzhi {
+  margin-top: 2px;
+  color: #7DD3FC;
+  font-size: 12px;
+}
+
+.nav-button, .today-button {
+  height: 44px;
+  border-radius: 13px;
+  background-color: #22314A;
+  color: #D9E5F4;
+}
+
+.nav-button {
+  width: 44px;
+  margin-left: 7px;
+  font-size: 25px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.month-nav {
+  margin-left: auto;
+}
+
+.nav-label {
+  width: 24px;
+  color: #8291A8;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.today-button {
+  width: 72px;
+  margin-left: auto;
+  background-color: #38BDF8;
+  color: #082F49;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.week-header, .week-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.week-header {
+  height: 28px;
+  margin-top: 7px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.week-header text {
+  width: 14.285%;
+  text-align: center;
+  color: #8291A8;
+  font-size: 12px;
+}
+
+.week-header .weekend {
+  color: #FDA4AF;
+}
+
+.calendar-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.week-row {
+  flex: 1;
+}
+
+.day-cell {
+  flex: 1;
+  height: 100%;
+  margin: 3px;
+  border-radius: 12px;
+  background-color: #1B2940;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-cell.weekend-day {
+  background-color: #202C42;
+}
+
+.day-cell.today {
+  border: 2px solid #38BDF8;
+}
+
+.day-cell.selected {
+  background: linear-gradient(145deg, #1687C5, #2457A6);
+}
+
+.day-content {
+  width: 100%;
+  height: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.solar-day {
+  color: #F8FAFC;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.weekend-day .solar-day {
+  color: #FDA4AF;
+}
+
+.lunar-day {
+  margin-top: 1px;
+  color: #8291A8;
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.lunar-day.special {
+  color: #FBBF24;
+}
+
+.day-cell.selected .solar-day, .day-cell.selected .lunar-day {
+  color: #FFFFFF;
+}
+
+.detail-date {
+  color: #F8FAFC;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.detail-lunar {
+  margin-top: 8px;
+  color: #FBBF24;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-ganzhi {
+  margin-top: 7px;
+  color: #C7D8EA;
+  font-size: 13px;
+}
+
+.info-row {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background-color: rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  color: #7F96AC;
+  font-size: 11px;
+}
+
+.info-value {
+  margin-top: 4px;
+  color: #E2E8F0;
+  font-size: 14px;
+}
+
+.info-value.accent {
+  color: #FDE68A;
+}
+
+.divider {
+  height: 1px;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  background-color: #38506A;
+}
+
+.luck-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.luck-title {
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.good .luck-title {
+  background-color: #059669;
+}
+
+.bad .luck-title {
+  background-color: #E04E5C;
+}
+
+.luck-content {
+  margin-left: 11px;
+  flex: 1;
+  color: #CBD5E1;
+  font-size: 12px;
+}
+

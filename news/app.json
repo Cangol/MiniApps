@@ -1,0 +1,16 @@
+{
+  "appId": "news",
+  "name": "新闻",
+  "version": "1.0.0",
+  "description": "带分类、封面、详情和语音播报的国内实时新闻",
+  "pages": ["pages/index/index", "pages/detail/detail"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "networkTimeout": { "request": 15000 },
+  "window": {
+    "navigationBarTitleText": "新闻",
+    "navigationBarBackgroundColor": "#0B1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1220"
+  }
+}

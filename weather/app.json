@@ -1,0 +1,18 @@
+{
+  "appId": "weather",
+  "name": "天气",
+  "version": "1.0.0",
+  "description": "基于 Open-Meteo 的实时天气和七日预报",
+  "pages": ["pages/index/index", "pages/detail/detail"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "networkTimeout": {
+    "request": 15000
+  },
+  "window": {
+    "navigationBarTitleText": "天气",
+    "navigationBarBackgroundColor": "#0B1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1220"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "appId": "manual",
+  "name": "用户指南",
+  "version": "1.0.0",
+  "description": "Kalos 使用与日常保养指南",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "window": {
+    "navigationBarTitleText": "保养手册与用户指南",
+    "navigationBarBackgroundColor": "#0B1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1220"
+  }
+}

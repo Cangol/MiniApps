@@ -1,0 +1,15 @@
+{
+  "appId": "gomoku",
+  "name": "五子棋",
+  "version": "1.0.0",
+  "description": "适合停车休息时双人对弈的本地五子棋",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "window": {
+    "navigationBarTitleText": "五子棋",
+    "navigationBarBackgroundColor": "#1C1917",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1C1917"
+  }
+}

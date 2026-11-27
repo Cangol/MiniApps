@@ -1,0 +1,2 @@
+page { background-color: #07101F; color: #F8FAFC; }
+button { border-width: 0; }

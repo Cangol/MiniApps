@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="toolbar">
+    <button class="back" bindtap="goBack">‹ 返回天气</button>
+    <view class="toolbar-copy"><text class="kicker">7 日预报详情</text><text class="city">{{city}}</text></view>
+    <text class="updated">{{updatedAt}} 更新</text>
+  </view>
+  <view class="empty" wx:if="{{!hasData}}"><text class="empty-title">没有可展示的天气</text><text class="empty-copy">请返回天气首页重新选择日期</text></view>
+  <view class="content" wx:if="{{hasData}}">
+    <view class="hero">
+      <text class="week">{{day.week}}</text>
+      <text class="date">{{day.date}}</text>
+      <text class="icon">{{day.icon}}</text>
+      <text class="weather">{{day.weatherText}}</text>
+    </view>
+    <view class="details">
+      <text class="title">当天概况</text>
+      <view class="temperature-row"><view class="temperature high"><text class="temperature-value">{{day.max}}°</text><text class="temperature-label">最高温度</text></view><view class="temperature low"><text class="temperature-value">{{day.min}}°</text><text class="temperature-label">最低温度</text></view></view>
+      <view class="rain-card"><text class="rain-value">{{rainText}}</text><view class="rain-copy"><text class="rain-title">最高降水概率</text><text class="rain-caption">具体降水时间请以临近预报为准</text></view></view>
+      <view class="advice"><text class="advice-label">出行建议</text><text class="advice-text">{{advice}}</text></view>
+    </view>
+  </view>
+</view>

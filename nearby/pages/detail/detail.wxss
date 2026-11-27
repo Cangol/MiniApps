@@ -1,0 +1,28 @@
+.page { min-height: 100%; padding: 14px 18px; background: linear-gradient(135deg, #07101F, #101B31); color: #F8FAFC; }
+.toolbar { height: 62px; display: flex; flex-direction: row; align-items: center; }
+.back { width: 118px; height: 42px; border-radius: 13px; background-color: #1B2940; color: #D9E8F5; font-size: 12px; font-weight: 700; }
+.toolbar-copy { margin-left: 15px; display: flex; flex-direction: column; }
+.kicker { color: #34D399; font-size: 9px; font-weight: 700; }
+.city { margin-top: 2px; color: #FFFFFF; font-size: 16px; font-weight: 700; }
+.content { height: 472px; display: flex; flex-direction: row; }
+.map-panel { position: relative; width: 490px; height: 100%; padding: 14px; border-radius: 24px; background-color: #131F34; }
+.map { width: 100%; height: 402px; border-radius: 17px; background-color: #10283A; }
+.map-grid { width: 100%; height: 402px; border-radius: 17px; overflow: hidden; display: flex; flex-direction: row; flex-wrap: wrap; }
+.map-tile { width: 50%; height: 50%; background-color: #10283A; }
+.map-pin { position: absolute; left: 235px; top: 188px; width: 34px; height: 34px; border-radius: 17px; background-color: #FFFFFF; color: #EF4444; text-align: center; font-size: 25px; }
+.map-caption { height: 38px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; color: #718299; font-size: 10px; }
+.detail-panel { flex: 1; height: 100%; margin-left: 14px; padding: 24px; border-radius: 24px; background: linear-gradient(145deg, #153B58, #17233A); display: flex; flex-direction: column; }
+.type { width: 72px; height: 28px; border-radius: 9px; background-color: #164E3A; color: #A7F3D0; text-align: center; font-size: 11px; font-weight: 700; }
+.name { margin-top: 16px; color: #FFFFFF; font-size: 27px; font-weight: 700; line-height: 34px; }
+.address { margin-top: 9px; color: #AFC0D3; font-size: 13px; line-height: 20px; }
+.distance-card { margin-top: 22px; padding: 16px; border-radius: 16px; background-color: rgba(255,255,255,0.07); display: flex; flex-direction: column; }
+.distance-value { color: #6EE7B7; font-size: 30px; font-weight: 700; }
+.distance-label { margin-top: 4px; color: #8291A8; font-size: 10px; }
+.actions { margin-top: auto; display: flex; flex-direction: row; }
+.primary, .secondary { height: 44px; border-radius: 13px; font-size: 12px; font-weight: 700; }
+.primary { flex: 1; background-color: #20A66A; color: #FFFFFF; }
+.secondary { flex: 1; margin-left: 9px; background-color: #174868; color: #BAE6FD; }
+.note { margin-top: 11px; color: #718299; font-size: 9px; }
+.empty { height: 472px; border-radius: 24px; background-color: #131F34; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.empty-title { color: #F8FAFC; font-size: 20px; font-weight: 700; }
+.empty-copy { margin-top: 7px; color: #718299; font-size: 12px; }

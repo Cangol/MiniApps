@@ -1,0 +1,16 @@
+{
+  "appId": "trip",
+  "name": "行程规划",
+  "version": "1.0.0",
+  "description": "基于 Open-Meteo 地点搜索和 OSRM 的真实路线估算",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "networkTimeout": { "request": 20000 },
+  "window": {
+    "navigationBarTitleText": "行程规划",
+    "navigationBarBackgroundColor": "#0B172A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B172A"
+  }
+}

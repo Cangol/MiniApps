@@ -1,0 +1,16 @@
+{
+  "appId": "online-music",
+  "name": "在线音乐",
+  "version": "1.0.0",
+  "description": "SomaFM 在线音乐电台",
+  "pages": ["pages/index/index"],
+  "entryPagePath": "pages/index/index",
+  "pageOrientation": "landscape",
+  "networkTimeout": { "request": 15000 },
+  "window": {
+    "navigationBarTitleText": "在线音乐",
+    "navigationBarBackgroundColor": "#100E1A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#100E1A"
+  }
+}

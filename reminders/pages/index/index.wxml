@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="composer">
+    <text class="composer-title">添加提醒</text>
+    <text class="composer-hint">任务保存在本机，重启后仍然保留</text>
+    <input class="title-input" value="{{titleInput}}" placeholder="例如：下班前充电" bindinput="onTitleInput" bindconfirm="addItem" />
+    <input class="time-input" value="{{timeInput}}" placeholder="时间或备注，例如：今天 18:00" bindinput="onTimeInput" />
+    <button class="add-button" bindtap="addItem">添加到清单</button>
+    <view class="counter">
+      <text class="counter-number">{{pending}}</text>
+      <text class="counter-label">件待完成</text>
+    </view>
+  </view>
+  <view class="list-panel">
+    <view class="list-header">
+      <view class="list-heading">
+        <text class="list-title">我的清单</text>
+        <text class="list-summary">共 {{total}} 件 · 已完成 {{completed}} 件</text>
+      </view>
+      <view class="filters">
+        <button class="filter-button {{pendingFilterClass}}" data-filter="pending" bindtap="selectFilter">待办</button>
+        <button class="filter-button {{allFilterClass}}" data-filter="all" bindtap="selectFilter">全部</button>
+        <button class="filter-button {{doneFilterClass}}" data-filter="done" bindtap="selectFilter">已完成</button>
+      </view>
+    </view>
+    <scroll-view class="list" scroll-y="true">
+      <view class="empty" wx:if="{{visibleItems.length == 0}}"><text>{{emptyText}}</text></view>
+      <view class="task {{item.doneClass}}" wx:for="{{visibleItems}}" wx:key="id">
+        <view class="task-marker"></view>
+        <view class="task-main">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-time">{{item.time}}</text>
+        </view>
+        <button class="done-button" data-id="{{item.id}}" bindtap="toggleItem">{{item.statusText}}</button>
+        <button class="delete-button" data-id="{{item.id}}" bindtap="deleteItem">删除</button>
+      </view>
+    </scroll-view>
+  </view>
+</view>

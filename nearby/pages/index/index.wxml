@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="topbar">
+    <view class="heading"><text class="title">附近有什么</text><text class="city">{{city}} · 10 公里内</text></view>
+    <input class="city-input" value="{{cityInput}}" placeholder="输入城市" bindinput="onCityInput" bindconfirm="search" />
+    <button class="search {{loading ? 'is-loading' : ''}}" disabled="{{loading}}" bindtap="search">{{loading ? '查询中…' : '搜索'}}</button>
+  </view>
+  <view class="category-row"><button class="category {{item.activeClass}}" wx:for="{{categories}}" wx:key="key" disabled="{{loading}}" data-key="{{item.key}}" bindtap="selectCategory">{{item.label}}</button></view>
+  <view class="status" wx:if="{{loading}}"><text>正在查询真实周边地点…</text></view>
+  <view class="error" wx:if="{{error}}"><text>{{error}}</text></view>
+  <scroll-view class="places" scroll-y="true">
+    <view class="empty" wx:if="{{empty}}"><text>当前范围内没有找到对应设施</text></view>
+    <view class="place" wx:for="{{places}}" wx:key="name">
+      <image class="place-image" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="place-main">
+        <view class="place-title-row"><text class="type-badge">{{item.typeLabel}}</text><text class="place-name">{{item.name}}</text></view>
+        <text class="place-detail">{{item.detail}}</text>
+      </view>
+      <text class="distance">{{item.distance}}</text>
+      <button class="map-button" data-index="{{index}}" bindtap="openPlace">详情</button>
+    </view>
+    <text class="source">地点与地图缩略图 © OpenStreetMap contributors · Photon 检索 · 距离为直线估算</text>
+  </scroll-view>
+</view>
