@@ -1,6 +1,7 @@
 {
   "appId": "world-clock",
   "name": "世界时钟",
+  "icon": "AccessTime",
   "version": "1.0.0",
   "description": "基于系统时区数据库的世界时间",
   "pages": ["pages/index/index"],

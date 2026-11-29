@@ -40,16 +40,29 @@ function clean(value) {
   return String(value || "暂无摘要").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
 }
 
+function excerpt(value, limit) {
+  var result = clean(value);
+  return result.length > limit ? result.substring(0, limit) + "…" : result;
+}
+
 function imageUrl(value) {
   var url = String(value || "").replace(/^\s+|\s+$/g, "");
   if (url.indexOf("//") === 0) return "https:" + url;
   return url.indexOf("https://") === 0 || url.indexOf("http://") === 0 ? url : "";
 }
 
+function datasetValue(event, key) {
+  var target = event && event.currentTarget;
+  var dataset = target && target.dataset ? target.dataset : {};
+  return dataset[key] !== undefined ? dataset[key] : dataset["data-" + key];
+}
+
 function normalizeStories(stories) {
   for (var i = 0; i < stories.length; i++) {
     stories[i].imageUrl = imageUrl(stories[i].imageUrl);
     stories[i].hasImage = !!stories[i].imageUrl;
+    stories[i].listTitle = stories[i].listTitle || excerpt(stories[i].title, 34);
+    stories[i].listSummary = stories[i].listSummary || excerpt(stories[i].summary, 42);
   }
   return stories;
 }
@@ -71,7 +84,7 @@ Page({
   },
 
   selectCategory: function(e) {
-    var key = e.currentTarget.dataset["data-key"];
+    var key = datasetValue(e, "key");
     if (!key || key === this.data.activeCategory) return;
     this.loadCategory(key);
   },
@@ -110,9 +123,11 @@ Page({
             stories.push({
               id: item.id || key + "-" + i,
               title: clean(item.title),
+              listTitle: excerpt(item.title, 34),
               imageUrl: cover,
               hasImage: !!cover,
               summary: clean(item.brief),
+              listSummary: excerpt(item.brief, 42),
               source: "央视网",
               author: "央视网编辑部",
               published: published(item.focus_date),
@@ -144,7 +159,7 @@ Page({
   },
 
   openStory: function(e) {
-    var index = Number(e.currentTarget.dataset["data-index"]);
+    var index = Number(datasetValue(e, "index"));
     var item = this.data.stories[index];
     if (!item) return;
     wx.setStorageSync(SELECTED_KEY, item);

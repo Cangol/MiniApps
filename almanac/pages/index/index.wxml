@@ -5,18 +5,18 @@
         <text class="month-title">{{monthTitle}}</text>
         <text class="year-ganzhi">{{yearGanZhi}} · {{zodiac}}年</text>
       </view>
-      <button class="today-button" bindtap="goToday">今天</button>
+      <view class="today-button" bindtap="goToday"><text class="today-text">今天</text></view>
     </view>
     <view class="month-toolbar">
       <view class="nav-group year-nav">
         <text class="nav-label">年</text>
-        <view class="nav-button" bindtap="previousYear"><text>«</text></view>
-        <view class="nav-button" bindtap="nextYear"><text>»</text></view>
+        <view class="nav-button" bindtap="previousYear"><text class="nav-icon">‹</text></view>
+        <view class="nav-button" bindtap="nextYear"><text class="nav-icon">›</text></view>
       </view>
       <view class="nav-group month-nav">
         <text class="nav-label">月</text>
-        <view class="nav-button" bindtap="previousMonth"><text>‹</text></view>
-        <view class="nav-button" bindtap="nextMonth"><text>›</text></view>
+        <view class="nav-button month-button" bindtap="previousMonth"><text class="nav-icon">‹</text></view>
+        <view class="nav-button month-button" bindtap="nextMonth"><text class="nav-icon">›</text></view>
       </view>
     </view>
 

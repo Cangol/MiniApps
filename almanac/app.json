@@ -1,6 +1,7 @@
 {
   "appId": "almanac",
   "name": "万年历",
+  "icon": "CalendarMonth",
   "version": "1.0.0",
   "description": "公历、农历、节气与传统节日万年历",
   "pages": ["pages/index/index"],

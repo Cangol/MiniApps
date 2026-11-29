@@ -10,7 +10,11 @@
       <text class="mark mark-6">6</text>
       <text class="mark mark-9">9</text>
       <text class="watch-brand">KALOS</text>
-      <view class="watch-hand {{item.kind}}" wx:for="{{hands}}" wx:key="kind" style="transform: rotate({{item.deg}}deg);"></view>
+      <view class="local-hands" wx:for="{{localHands}}" wx:key="secondDeg">
+        <view class="watch-hand hour-hand" style="transform: rotate({{item.hourDeg}}deg);"></view>
+        <view class="watch-hand minute-hand" style="transform: rotate({{item.minuteDeg}}deg);"></view>
+        <view class="watch-hand second-hand" style="transform: rotate({{item.secondDeg}}deg);"></view>
+      </view>
       <view class="watch-pin"></view>
     </view>
     <view class="local-readout"><text class="local-time">{{localTime}}</text><text class="local-date">{{localDate}}</text></view>
@@ -19,7 +23,7 @@
     <view class="clock-card" wx:for="{{clocks}}" wx:key="city">
       <view class="clock-head">
         <view class="city-identity"><text class="flag">{{item.flag}}</text><text class="city">{{item.city}}</text></view>
-        <text class="offset">{{item.offset}}</text>
+        <view class="offset-wrap"><text class="offset">{{item.offset}}</text></view>
       </view>
       <view class="mini-watch">
         <view class="mini-ring"></view>

@@ -1,6 +1,7 @@
 {
   "appId": "online-music",
   "name": "在线音乐",
+  "icon": "MusicNote",
   "version": "1.0.0",
   "description": "SomaFM 在线音乐电台",
   "pages": ["pages/index/index"],

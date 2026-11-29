@@ -14,11 +14,11 @@ function clockHands(now) {
   var second = now.getSecond();
   var minute = now.getMinute();
   var hour = now.getHour() % 12;
-  return [
-    { kind: "hour-hand", deg: hour * 30 + minute * 0.5 },
-    { kind: "minute-hand", deg: minute * 6 + second * 0.1 },
-    { kind: "second-hand", deg: second * 6 }
-  ];
+  return {
+    hourDeg: hour * 30 + minute * 0.5,
+    minuteDeg: minute * 6 + second * 0.1,
+    secondDeg: second * 6
+  };
 }
 
 function buildTicks() {
@@ -28,7 +28,7 @@ function buildTicks() {
 }
 
 Page({
-  data: { clocks: [], localDate: "", localTime: "", localZone: "", ticks: buildTicks(), hands: [] },
+  data: { clocks: [], localDate: "", localTime: "", localZone: "", localHands: [], ticks: buildTicks() },
 
   onLoad: function() {
     this.startClock();
@@ -61,6 +61,7 @@ Page({
   updateClocks: function() {
     var localZone = java.time.ZoneId.systemDefault();
     var localNow = java.time.ZonedDateTime.now(localZone);
+    var localHands = clockHands(localNow);
     var today = localNow.toLocalDate();
     var localTimeFormat = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss");
     var cityTimeFormat = java.time.format.DateTimeFormatter.ofPattern("HH:mm");
@@ -91,7 +92,7 @@ Page({
       localDate: text(localNow.format(dateFormat)),
       localTime: text(localNow.format(localTimeFormat)),
       localZone: text(localZone.getId()),
-      hands: clockHands(localNow)
+      localHands: [localHands]
     });
   }
 });

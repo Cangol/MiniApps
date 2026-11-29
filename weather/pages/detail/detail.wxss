@@ -11,20 +11,25 @@
 .date { margin-top: 5px; color: #C6ECFF; font-size: 13px; }
 .icon { margin-top: 24px; font-size: 78px; }
 .weather { margin-top: 15px; color: #FFFFFF; font-size: 25px; font-weight: 700; }
+.sun-times { width: 170px; margin-top: 18px; display: flex; flex-direction: row; justify-content: space-between; color: #C6ECFF; font-size: 11px; }
 .details { flex: 1; height: 100%; margin-left: 14px; padding: 23px; border-radius: 24px; background-color: #131F34; }
 .title { color: #FFFFFF; font-size: 24px; font-weight: 700; }
-.temperature-row { margin-top: 18px; display: flex; flex-direction: row; }
-.temperature { flex: 1; height: 112px; padding: 17px; border-radius: 17px; display: flex; flex-direction: column; }
+.temperature-row { margin-top: 12px; display: flex; flex-direction: row; }
+.temperature { flex: 1; height: 90px; padding: 13px 16px; border-radius: 17px; display: flex; flex-direction: column; }
 .temperature.high { margin-right: 10px; background-color: #7C2D12; }
 .temperature.low { background-color: #164E63; }
 .temperature-value { color: #FFFFFF; font-size: 35px; font-weight: 700; }
 .temperature-label { margin-top: 5px; color: #DDE7F0; font-size: 11px; }
-.rain-card { height: 82px; margin-top: 12px; padding: 13px 16px; border-radius: 16px; background-color: #1B2940; display: flex; flex-direction: row; align-items: center; }
+.detail-metrics { height: 58px; margin-top: 10px; display: flex; flex-direction: row; }
+.detail-metric { flex: 1; margin-right: 7px; padding: 7px 9px; border-radius: 12px; background-color: #1B2940; display: flex; flex-direction: column; }
+.detail-value { color: #FFFFFF; font-size: 16px; font-weight: 700; }
+.detail-label { margin-top: 3px; color: #8291A8; font-size: 8px; }
+.rain-card { height: 68px; margin-top: 10px; padding: 10px 14px; border-radius: 16px; background-color: #1B2940; display: flex; flex-direction: row; align-items: center; }
 .rain-value { width: 92px; color: #7DD3FC; font-size: 31px; font-weight: 700; }
 .rain-copy { display: flex; flex-direction: column; }
 .rain-title { color: #F8FAFC; font-size: 14px; font-weight: 700; }
 .rain-caption { margin-top: 4px; color: #718299; font-size: 10px; }
-.advice { margin-top: 12px; padding: 15px 17px; border-radius: 16px; background-color: #173B55; display: flex; flex-direction: column; }
+.advice { margin-top: 10px; padding: 11px 15px; border-radius: 16px; background-color: #173B55; display: flex; flex-direction: column; }
 .advice-label { color: #7DD3FC; font-size: 11px; font-weight: 700; }
 .advice-text { margin-top: 7px; color: #D7E6F2; font-size: 13px; line-height: 21px; }
 .empty { height: 472px; border-radius: 24px; background-color: #131F34; display: flex; flex-direction: column; align-items: center; justify-content: center; }

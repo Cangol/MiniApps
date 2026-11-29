@@ -1,6 +1,7 @@
 {
   "appId": "manual",
   "name": "用户指南",
+  "icon": "MenuBook",
   "version": "1.0.0",
   "description": "Kalos 使用与日常保养指南",
   "pages": ["pages/index/index"],

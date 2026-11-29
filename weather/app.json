@@ -1,6 +1,7 @@
 {
   "appId": "weather",
   "name": "天气",
+  "icon": "WbSunny",
   "version": "1.0.0",
   "description": "基于 Open-Meteo 的实时天气和七日预报",
   "pages": ["pages/index/index", "pages/detail/detail"],

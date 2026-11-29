@@ -1,6 +1,7 @@
 {
   "appId": "trip",
   "name": "行程规划",
+  "icon": "Route",
   "version": "1.0.0",
   "description": "基于 Open-Meteo 地点搜索和 OSRM 的真实路线估算",
   "pages": ["pages/index/index"],

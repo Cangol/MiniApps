@@ -2,8 +2,22 @@
   <view class="composer">
     <text class="composer-title">添加提醒</text>
     <text class="composer-hint">任务保存在本机，重启后仍然保留</text>
-    <input class="title-input" value="{{titleInput}}" placeholder="例如：下班前充电" bindinput="onTitleInput" bindconfirm="addItem" />
-    <input class="time-input" value="{{timeInput}}" placeholder="时间或备注，例如：今天 18:00" bindinput="onTimeInput" />
+    <view class="reminder-fields">
+      <view class="field-row">
+        <view class="field-badge task-badge"><text>事</text></view>
+        <view class="field-main">
+          <text class="field-label">提醒事项</text>
+          <input class="field-input" value="{{titleInput}}" placeholder="例如：下班前充电" bindinput="onTitleInput" bindconfirm="addItem" />
+        </view>
+      </view>
+      <view class="field-row time-row">
+        <view class="field-badge time-badge"><text>时</text></view>
+        <view class="field-main">
+          <text class="field-label">时间或备注</text>
+          <input class="field-input" value="{{timeInput}}" placeholder="例如：今天 18:00" bindinput="onTimeInput" />
+        </view>
+      </view>
+    </view>
     <button class="add-button" bindtap="addItem">添加到清单</button>
     <view class="counter">
       <text class="counter-number">{{pending}}</text>

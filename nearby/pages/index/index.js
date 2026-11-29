@@ -8,6 +8,8 @@ var CATEGORIES = [
 function body(data) { return typeof data === "string" ? JSON.parse(data) : data; }
 function radians(v) { return v * Math.PI / 180; }
 function distance(a, b, c, d) { var x = radians(c - a), y = radians(d - b); var q = Math.sin(x/2)*Math.sin(x/2)+Math.cos(radians(a))*Math.cos(radians(c))*Math.sin(y/2)*Math.sin(y/2); return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q)); }
+function datasetValue(event, key) { var target = event && event.currentTarget, dataset = target && target.dataset ? target.dataset : {}; return dataset[key] !== undefined ? dataset[key] : dataset["data-" + key]; }
+function boundingBox(latitude, longitude, radiusKm) { var latDelta = radiusKm / 111.32, lonDelta = radiusKm / (111.32 * Math.cos(radians(latitude))); return [(longitude - lonDelta).toFixed(5), (latitude - latDelta).toFixed(5), (longitude + lonDelta).toFixed(5), (latitude + latDelta).toFixed(5)].join(","); }
 function label(type) { return { restaurant: "餐饮", cafe: "咖啡", parking: "停车", fuel: "加油", charging_station: "充电", hospital: "医疗" }[type] || "周边"; }
 function mapImage(latitude, longitude) {
   var zoom = 16, tiles = Math.pow(2, zoom);
@@ -32,10 +34,11 @@ function categoryTabs(active) { var result = []; for (var i = 0; i < CATEGORIES.
 
 Page({
   data: { cityInput: "上海", city: "上海", loading: false, empty: false, error: "", places: [], active: "restaurant", categories: categoryTabs("restaurant") },
-  onLoad: function() { var cached = wx.getStorageSync(CACHE_KEY); if (cached) { cached.empty = !cached.places || cached.places.length === 0; this.setData(cached); } else this.search(); },
+  onLoad: function() { var cached = wx.getStorageSync(CACHE_KEY); if (cached) { cached.empty = !cached.places || cached.places.length === 0; this.setData(cached); } var self = this; setTimeout(function() { self.search(); }, 20); },
   onCityInput: function(e) { this.setData({ cityInput: e.detail.value }); },
   selectCategory: function(e) {
-    var key = e.currentTarget.dataset["data-key"];
+    var key = datasetValue(e, "key");
+    if (!key) return;
     this.setData({ active: key, categories: categoryTabs(key), places: [], empty: false });
     if (this.currentLocation) this.loadPlaces(this.currentLocation, key); else this.search();
   },
@@ -52,17 +55,20 @@ Page({
   },
   loadPlaces: function(location, category) {
     var self = this; var lat = location.latitude, lon = location.longitude;
-    var query = { restaurant: "restaurant", parking: "parking", fuel: "fuel station", charging_station: "charging station", hospital: "hospital" }[category] || category;
+    var osmTag = "amenity:" + category;
+    var bounds = boundingBox(lat, lon, 10);
     this.setData({ loading: true, empty: false, error: "", places: [] });
     wx.request({
-      url: "https://photon.komoot.io/api/?q=" + encodeURIComponent(query) + "&lat=" + lat + "&lon=" + lon + "&limit=30", timeout: 25000,
+      url: "https://photon.komoot.io/api/?q=" + encodeURIComponent(location.name) + "&lat=" + lat + "&lon=" + lon + "&bbox=" + bounds + "&osm_tag=" + encodeURIComponent(osmTag) + "&limit=40&lang=zh", timeout: 25000,
       success: function(res) {
         try {
           var data = body(res.data), result = [], seen = {};
           for (var i = 0; i < data.features.length; i++) {
             var feature = data.features[i], props = feature.properties || {}, coords = feature.geometry && feature.geometry.coordinates;
             var name = props.name, pLon = coords && coords[0], pLat = coords && coords[1], km = pLat && pLon ? distance(lat, lon, pLat, pLon) : 999;
-            if (!name || !pLat || !pLon || km > 10 || seen[name]) continue; seen[name] = true;
+            if (!name || !pLat || !pLon || km > 10) continue;
+            var placeKey = name + "|" + Number(pLat).toFixed(4) + "|" + Number(pLon).toFixed(4);
+            if (seen[placeKey]) continue; seen[placeKey] = true;
             result.push({ name: name, type: category, typeLabel: label(category), distance: km.toFixed(1) + " km", detail: props.street || props.district || props.city || "OpenStreetMap 地点", imageUrl: mapImage(pLat, pLon), tileUrls: mapTiles(pLat, pLon), mapUrl: "https://www.openstreetmap.org/?mlat=" + pLat + "&mlon=" + pLon + "#map=18/" + pLat + "/" + pLon });
           }
           result.sort(function(a,b) { return parseFloat(a.distance) - parseFloat(b.distance); });
@@ -74,7 +80,7 @@ Page({
     });
   },
   openPlace: function(e) {
-    var index = Number(e.currentTarget.dataset["data-index"]), item = this.data.places[index];
+    var index = Number(datasetValue(e, "index")), item = this.data.places[index];
     if (!item) return;
     wx.setStorageSync(SELECTED_PLACE_KEY, { city: this.data.city, place: item });
     wx.navigateTo({ url: "/pages/detail/detail" });

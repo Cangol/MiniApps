@@ -94,10 +94,11 @@
   letter-spacing: 2px;
 }
 
+.local-hands { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .watch-hand { position: absolute; transform-origin: 50% 100%; }
 .hour-hand { left: 108px; top: 59px; width: 6px; height: 52px; border-radius: 4px; background-color: #F3F7FA; }
 .minute-hand { left: 109px; top: 38px; width: 4px; height: 73px; border-radius: 3px; background-color: #8CCBFF; }
-.second-hand { left: 110px; top: 28px; width: 2px; height: 83px; border-radius: 1px; background-color: #FF6178; }
+.second-hand { left: 109px; top: 28px; width: 3px; height: 83px; border-radius: 2px; background-color: #FF6178; }
 
 .watch-pin {
   position: absolute;
@@ -136,11 +137,12 @@
   flex-direction: column;
 }
 
-.clock-head { display: flex; flex-direction: row; align-items: center; }
-.city-identity { display: flex; flex-direction: row; align-items: center; }
+.clock-head { height: 28px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.city-identity { width: 100px; height: 28px; display: flex; flex-direction: row; align-items: center; }
 .flag { font-size: 19px; }
-.city { margin-left: 6px; color: #E8F0F7; font-size: 14px; font-weight: 700; }
-.offset { margin-left: auto; color: #687E94; font-size: 9px; }
+.city { margin-left: 6px; color: #E8F0F7; font-size: 14px; font-weight: 700; line-height: 28px; }
+.offset-wrap { width: 42px; height: 28px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; }
+.offset { color: #687E94; font-size: 9px; line-height: 28px; text-align: right; }
 
 .mini-watch {
   position: relative;
@@ -164,7 +166,7 @@
 .mini-hand { position: absolute; transform-origin: 50% 100%; }
 .mini-hour-hand { left: 41px; top: 23px; width: 5px; height: 21px; border-radius: 3px; background-color: #F3F7FA; }
 .mini-minute-hand { left: 42px; top: 16px; width: 3px; height: 28px; border-radius: 2px; background-color: #82C8FF; }
-.mini-second-hand { left: 43px; top: 12px; width: 2px; height: 32px; border-radius: 1px; background-color: #FF6178; }
+.mini-second-hand { left: 42px; top: 12px; width: 3px; height: 32px; border-radius: 2px; background-color: #FF6178; }
 
 .mini-pin {
   position: absolute;

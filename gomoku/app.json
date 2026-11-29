@@ -1,6 +1,7 @@
 {
   "appId": "gomoku",
   "name": "五子棋",
+  "icon": "SportsEsports",
   "version": "1.0.0",
   "description": "适合停车休息时双人对弈的本地五子棋",
   "pages": ["pages/index/index"],

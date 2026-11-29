@@ -28,19 +28,68 @@
   font-size: 11px;
 }
 
-.title-input, .time-input {
-  height: 46px;
+.reminder-fields {
   margin-top: 20px;
-  padding-left: 14px;
-  padding-right: 14px;
-  border-radius: 13px;
-  background-color: #F8FAFC;
-  color: #172033;
-  font-size: 14px;
+  padding: 8px;
+  border-radius: 18px;
+  background-color: #101B2E;
 }
 
-.time-input {
-  margin-top: 11px;
+.field-row {
+  height: 62px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 14px;
+  background-color: #1B2940;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.time-row {
+  margin-top: 6px;
+}
+
+.field-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.task-badge {
+  background-color: #164E3A;
+  color: #4ADE80;
+}
+
+.time-badge {
+  background-color: #174868;
+  color: #7DD3FC;
+}
+
+.field-main {
+  flex: 1;
+  margin-left: 11px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  color: #7890A8;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.field-input {
+  height: 34px;
+  background-color: transparent;
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .add-button {

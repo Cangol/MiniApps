@@ -5,8 +5,10 @@
       <text class="city-name">{{city}}</text>
       <text class="update-time">{{updatedAt}} 更新</text>
     </view>
-    <input class="city-input" value="{{cityInput}}" placeholder="城市 / 拼音 / 省份" bindinput="onCityInput" bindconfirm="searchCity" />
-    <button class="search-button" bindtap="searchCity">选择城市</button>
+    <view class="city-search">
+      <text class="search-icon">⌕</text>
+      <input class="city-input" value="{{cityInput}}" placeholder="搜索城市、拼音或省份" bindinput="onCityInput" bindconfirm="searchCity" />
+    </view>
     <button class="refresh-button {{loading ? 'is-loading' : ''}}" disabled="{{loading}}" bindtap="refreshWeather">↻</button>
   </view>
 
@@ -39,11 +41,26 @@
         </view>
       </view>
       <text class="temperature">{{current.temperature}}°</text>
-      <view class="metric-row">
-        <view class="metric-card"><text class="metric-value">{{current.humidity}}%</text><text class="metric-label">湿度</text></view>
-        <view class="metric-card"><text class="metric-value">{{current.windSpeed}}</text><text class="metric-label">风速 km/h</text></view>
-        <view class="metric-card"><text class="metric-value">{{current.precipitation}}</text><text class="metric-label">降水 mm</text></view>
+      <view class="today-strip">
+        <view class="today-item"><text class="today-value">{{current.todayMax}}°</text><text class="today-label">最高</text></view>
+        <view class="today-item"><text class="today-value">{{current.todayMin}}°</text><text class="today-label">最低</text></view>
+        <view class="today-item"><text class="today-value">{{current.rainChance}}%</text><text class="today-label">降水概率</text></view>
+        <view class="today-item"><text class="today-value">{{current.precipitation}}</text><text class="today-label">当前降水 mm</text></view>
+        <view class="today-item"><text class="today-value">{{current.uv}}</text><text class="today-label">紫外线</text></view>
       </view>
+      <view class="today-metrics">
+        <view class="metric-row">
+          <view class="metric-card"><text class="metric-value">{{current.humidity}}%</text><text class="metric-label">湿度</text></view>
+          <view class="metric-card"><text class="metric-value">{{current.windDirection}} {{current.windSpeed}}</text><text class="metric-label">风向 / km/h</text></view>
+          <view class="metric-card"><text class="metric-value">{{current.windGust}}</text><text class="metric-label">阵风 km/h</text></view>
+        </view>
+        <view class="metric-row metric-row-second">
+          <view class="metric-card"><text class="metric-value">{{current.pressure}}</text><text class="metric-label">气压 hPa</text></view>
+          <view class="metric-card"><text class="metric-value">{{current.visibility}}</text><text class="metric-label">能见度 km</text></view>
+          <view class="metric-card"><text class="metric-value">{{current.cloudCover}}%</text><text class="metric-label">云量</text></view>
+        </view>
+      </view>
+      <view class="sun-row"><text>日出 {{current.sunrise}}</text><text>日落 {{current.sunset}}</text></view>
       <text class="source-note">数据来源 Open-Meteo</text>
     </view>
 

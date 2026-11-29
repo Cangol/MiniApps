@@ -29,6 +29,11 @@
   font-size: 11px;
 }
 
+.sidebar-list {
+  flex: 1;
+  height: 0;
+}
+
 .tab {
   height: 68px;
   margin-bottom: 9px;

@@ -8,6 +8,28 @@ function parseResponse(data) {
   return typeof data === "string" ? JSON.parse(data) : data;
 }
 
+function datasetValue(event, key) {
+  var target = event && event.currentTarget;
+  var dataset = target && target.dataset ? target.dataset : {};
+  return dataset[key] !== undefined ? dataset[key] : dataset["data-" + key];
+}
+
+function numberText(value, digits) {
+  if (value === null || value === undefined || isNaN(Number(value))) return "—";
+  return digits ? Number(value).toFixed(digits) : String(Math.round(Number(value)));
+}
+
+function shortTime(value) {
+  var text = String(value || "");
+  return text.indexOf("T") >= 0 ? text.substring(text.indexOf("T") + 1, text.indexOf("T") + 6) : "—";
+}
+
+function windDirection(value) {
+  if (value === null || value === undefined || isNaN(Number(value))) return "—";
+  var names = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"];
+  return names[Math.round(Number(value) / 45) % 8];
+}
+
 function weatherInfo(code) {
   if (code === 0) return { text: "晴", icon: "☀️" };
   if (code === 1 || code === 2) return { text: "多云", icon: "🌤️" };
@@ -104,7 +126,7 @@ Page({
   },
 
   selectCity: function(e) {
-    var index = Number(e.currentTarget.dataset["data-index"]);
+    var index = Number(datasetValue(e, "index"));
     var city = this.data.cityResults[index];
     if (!city) return;
     city.timezone = "Asia/Shanghai";
@@ -120,7 +142,7 @@ Page({
   },
 
   openDay: function(e) {
-    var index = Number(e.currentTarget.dataset["data-index"]);
+    var index = Number(datasetValue(e, "index"));
     var day = this.data.daily[index];
     if (!day) return;
     wx.setStorageSync(SELECTED_DAY_KEY, { city: this.data.city, updatedAt: this.data.updatedAt, day: day });
@@ -133,8 +155,8 @@ Page({
     var url = "https://api.open-meteo.com/v1/forecast" +
       "?latitude=" + city.latitude +
       "&longitude=" + city.longitude +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m" +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,cloud_cover,visibility" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max" +
       "&timezone=" + encodeURIComponent(city.timezone || "auto") +
       "&forecast_days=7";
 
@@ -156,7 +178,13 @@ Page({
               weatherText: dayInfo.text,
               max: Math.round(body.daily.temperature_2m_max[i]),
               min: Math.round(body.daily.temperature_2m_min[i]),
-              rain: body.daily.precipitation_probability_max[i] == null ? "—" : Math.round(body.daily.precipitation_probability_max[i])
+              rain: body.daily.precipitation_probability_max[i] == null ? "—" : Math.round(body.daily.precipitation_probability_max[i]),
+              rainAmount: numberText(body.daily.precipitation_sum[i], 1),
+              sunrise: shortTime(body.daily.sunrise[i]),
+              sunset: shortTime(body.daily.sunset[i]),
+              uv: numberText(body.daily.uv_index_max[i], 1),
+              windMax: numberText(body.daily.wind_speed_10m_max[i], 0),
+              gustMax: numberText(body.daily.wind_gusts_10m_max[i], 0)
             });
           }
           var data = {
@@ -172,7 +200,18 @@ Page({
               apparent: Math.round(body.current.apparent_temperature),
               humidity: Math.round(body.current.relative_humidity_2m),
               windSpeed: Math.round(body.current.wind_speed_10m),
-              precipitation: body.current.precipitation
+              windDirection: windDirection(body.current.wind_direction_10m),
+              windGust: numberText(body.current.wind_gusts_10m, 0),
+              pressure: numberText(body.current.pressure_msl, 0),
+              visibility: body.current.visibility == null ? "—" : numberText(body.current.visibility / 1000, 1),
+              cloudCover: numberText(body.current.cloud_cover, 0),
+              precipitation: numberText(body.current.precipitation, 1),
+              todayMax: daily[0].max,
+              todayMin: daily[0].min,
+              rainChance: daily[0].rain,
+              uv: daily[0].uv,
+              sunrise: daily[0].sunrise,
+              sunset: daily[0].sunset
             },
             daily: daily
           };

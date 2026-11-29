@@ -1,6 +1,7 @@
 {
   "appId": "reminders",
   "name": "提醒事项",
+  "icon": "Checklist",
   "version": "1.0.0",
   "description": "本地保存的待办和提醒清单",
   "pages": ["pages/index/index"],

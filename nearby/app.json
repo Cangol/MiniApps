@@ -1,6 +1,7 @@
 {
   "appId": "nearby",
   "name": "周边推荐",
+  "icon": "Place",
   "version": "1.0.0",
   "description": "基于 OpenStreetMap 与 Photon 的城市周边设施查询",
   "pages": ["pages/index/index", "pages/detail/detail"],

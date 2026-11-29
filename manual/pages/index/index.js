@@ -30,7 +30,7 @@ function tabs(selected) {
 Page({
   data: { selected: 0, tabs: tabs(0), section: SECTIONS[0] },
   selectSection: function(e) {
-    var index = Number(e.currentTarget.dataset["data-index"]);
+    var index = Number(e.currentTarget.dataset.index);
     this.setData({ selected: index, tabs: tabs(index), section: SECTIONS[index] });
   }
 });
